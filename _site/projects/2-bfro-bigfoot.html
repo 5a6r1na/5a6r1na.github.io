@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<!--
+  portfolYOU Jekyll theme by Youssef Raafat
+  Free for personal and commercial use under the MIT license
+  https://github.com/YoussefRaafatNasry/portfolYOU
+  Updates for JPN Fall 2024
+  FALL2024ID20302
+-->
+
+<html lang="en" class="h-100">
+
+<head>
+
+  
+  
+  
+
+  
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bigfoot Sightings (BFRO)">
+  <meta property="og:description" content="Two interactive Vega-Lite visualizations of Bigfoot Field Researchers Organization (BFRO) sighting reports across the United States, 1869-2018.">
+  <meta property="og:image" content="assets/pngs/bfro.png">
+
+  <title>Bigfoot Sightings (BFRO)</title>
+  <meta name="description" content="Two interactive Vega-Lite visualizations of Bigfoot Field Researchers Organization (BFRO) sighting reports across the United States, 1869-2018.">
+
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico">
+
+  <!-- Theme style -->
+  <script src="/assets/js/theme.js"></script>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.10.0/css/all.css">
+
+  <!-- Bootstrap CSS CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+
+  <!-- Animate CSS CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+</head>
+
+<body class="h-100 d-flex flex-column">
+
+  <main class="flex-shrink-0 container mt-5">
+    <nav class="navbar navbar-expand-lg navbar-themed">
+
+  <a class="navbar-brand" href="/"><h5><b>IS445 Jekyll Template</b></h5></a>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    <i class="fas fa-1x fa-bars text-themed"></i>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav ml-auto"><a class="nav-item nav-link " href="/about/">About</a>
+
+      
+
+      <span id="theme-toggler" class="nav-item nav-link" role="button" onclick="toggleTheme()"></span>
+    </div>
+  </div>
+
+</nav>
+    <div class="col-lg-10 mx-auto mt-5 markdown-body">
+  <h1 id="bigfoot-sightings-bfro">Bigfoot Sightings (BFRO)</h1>
+
+<p>This project visualizes reports of Bigfoot sightings collected by the Bigfoot Field Researchers Organization (BFRO), a dataset of 4,747 reports with 29 columns covering sightings from November 10, 1869 to December 31, 2018. Each report is classified by the BFRO by how convincing the evidence is: Class A reports describe a clear sighting of a Bigfoot-like creature, Class B reports describe possible evidence such as sounds, footprints, or smells without a clear sighting, and Class C reports are second-hand accounts. After dropping 950 rows missing a date or a location, 3,797 dated reports remain: 2,347 Class A, 2,370 Class B, and only 30 Class C. I made two visualizations of this same dataset that use different encoding types — a line chart over time and a stacked bar chart by state — so the reader can see both when sightings were reported and where they were reported.</p>
+
+<h2 id="plot-1-reports-per-year-by-classification">Plot 1: Reports per Year, by Classification</h2>
+
+<vegachart schema-url="/assets/json/bfro_chart1.json" style="width: 100%"></vegachart>
+
+<p>This line chart shows how many BFRO reports were filed in each year from 1869 to 2018, with one line per classification. The x-axis encodes the year (quantitative) and the y-axis encodes the number of reports filed that year (quantitative), with a point marking each year so individual years stay readable where counts are low. Color encodes classification (nominal): Class A is green (#1b7837), Class B is purple (#762a83), and Class C is orange (#e08214). I chose three highly distinct hues because the classes are categories with no natural order, and because Class C has only 30 reports in total — a distinct orange keeps its tiny line visible instead of disappearing into the other two. On the analysis side, I parsed the report dates to years in the Python notebook, dropped the 950 rows missing a date or location, and then grouped the remaining 3,797 reports by year and classification, counting reports in each group. The chart shows that sightings were rare before the 1970s, climbed steeply through the 1990s, peaked in 2004 with 241 reports (including 138 Class A), and then declined to just 34 reports in 2018 — a drop that most likely reflects reporting or data-entry lag for recent years rather than fewer sightings, since the dataset ends in 2018.</p>
+
+<h2 id="plot-2-top-10-states-by-classification">Plot 2: Top 10 States, by Classification</h2>
+
+<vegachart schema-url="/assets/json/bfro_chart2.json" style="width: 100%"></vegachart>
+
+<p>This stacked bar chart shows which states have the most BFRO reports, broken down by classification. The y-axis encodes the state (nominal), ordered by total reports, and the x-axis encodes the number of reports (quantitative); each bar is stacked by classification using the same green/purple/orange color scheme as the first plot, so the reader can compare the mix of Class A and Class B reports across states at a glance. Washington leads by a wide margin with 563 reports, followed by California (402), Florida (292), Ohio (276), and Oregon (241); Illinois (232), Texas (215), Michigan (208), Missouri (141), and Georgia (121) round out the top ten. On the analysis side, I used the season recorded for each report, grouped the dated reports by state, classification, and season, counted reports in each group, and kept only the ten states with the highest totals — otherwise the chart would have had a bar for every state and been unreadable. Stacking by classification instead of using separate bars per class keeps the total per state immediately comparable while still showing, for example, that Washington’s lead comes mostly from Class B reports while Florida’s reports are split more evenly between Class A and Class B.</p>
+
+<h2 id="interactivity">Interactivity</h2>
+
+<p>Both plots are interactive. In the first plot, an interval brush on the x-axis lets the reader drag across a range of years to focus on one period — for instance, zooming into the steep rise from 2000 to 2004 or the decline after 2004 — and hovering over any point shows a tooltip with the exact year, classification, and report count. In the second plot, a season dropdown filter (All, Fall, Spring, Summer, Winter, Unknown) re-filters the bars to a single season, which lets the reader ask seasonal questions the static chart cannot answer: Washington’s reports are strongly summer-heavy (78 Class A and 114 Class B in summer, versus 24 and 32 in winter), while Florida’s are spread much more evenly across the year. Together, the brush and the filter let the reader move from the overall shape of the data to the specific years, states, and seasons they are curious about.</p>
+
+<h2 id="search-the-data--methods">Search The Data &amp; Methods</h2>
+
+<p>Below are links to the data and to the Python notebook used to generate these visualizations:</p>
+
+<div class="left">
+<a class="m-1 btn btn-outline-primary btn-2 " href="https://raw.githubusercontent.com/UIUC-iSchool-DataViz/is445_data/main/bfro_reports_fall2022.csv">
+  The Data
+</a>
+</div>
+
+<div class="right">
+<a class="m-1 btn btn-outline-primary btn-2 " href="https://github.com/5a6r1na/5a6r1na.github.io/blob/main/projects/bfro_bigfoot/Workbook.ipynb">
+  The Analysis
+</a>
+</div>
+
+</div>
+  </main>
+  <footer class="mt-auto py-3 text-center">
+
+  <small class="text-muted mb-2">
+    <i class="fas fa-code"></i> with <i class="fas fa-heart"></i>
+    by <strong>A. P. Corgi</strong>
+  </small>
+
+  <div class="container-fluid justify-content-center"><a class="social mx-1"  href="mailto:username@domain.com"
+       style="color: #6c757d"
+       onMouseOver="this.style.color='#db4437'"
+       onMouseOut="this.style.color='#6c757d'">
+      <i class="fas fa-envelope fa-1x"></i>
+    </a><a class="social mx-1"  href="https://www.github.com/jnaiman"
+       style="color: #6c757d"
+       onMouseOver="this.style.color='#333333'"
+       onMouseOut="this.style.color='#6c757d'">
+      <i class="fab fa-github fa-1x"></i>
+    </a><a class="social mx-1"  href="https://www.twitter.com/your_username"
+       style="color: #6c757d"
+       onMouseOver="this.style.color='#1da1f2'"
+       onMouseOut="this.style.color='#6c757d'">
+      <i class="fab fa-twitter fa-1x"></i>
+    </a><a class="social mx-1"  href="https://www.youtube.com/your_channel_name"
+       style="color: #6c757d"
+       onMouseOver="this.style.color='#ff0000'"
+       onMouseOut="this.style.color='#6c757d'">
+      <i class="fab fa-youtube fa-1x"></i>
+    </a>
+
+</div>
+
+  Theme by <a href="https://github.com/YoussefRaafatNasry/portfolYOU">portfolYOU</a> and <a href="https://github.com/4dcu-be/4dcu.be">4dcu.be</a>.
+
+  
+<!--<small id="attribution">
+    theme <a href="https://github.com/YoussefRaafatNasry/portfolYOU">portfolYOU</a>
+  </small>
+-->
+
+</footer>
+
+
+<!-- Custom page specific js files -->
+  
+    <script src='/assets/js/vega.min.js' type="text/javascript"></script>
+  
+    <script src='/assets/js/vega-lite.min.js' type="text/javascript"></script>
+  
+    <script src='/assets/js/vega-embed.min.js' type="text/javascript"></script>
+  
+    <script src='/assets/js/justcharts.js' type="text/javascript"></script>
+  
+
+
+
+  
+  <!-- GitHub Buttons -->
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+<!-- jQuery CDN -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<!-- Popper.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
+
+<!-- Bootstrap JS CDN -->
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+<!-- wow.js CDN & Activation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.js"></script>
+<script> new WOW().init(); </script>
+
+<!-- Initialize all tooltips -->
+<script>
+$(function () {
+    $('[data-toggle="tooltip"]').tooltip()
+})
+</script>
+</body>
+
+<!--
+end of checks! JPN
+-->
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
