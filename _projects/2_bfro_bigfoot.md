@@ -2,6 +2,7 @@
 name: Bigfoot Sightings (BFRO)
 tools: [Python, Altair, Vega-Lite]
 description: Two interactive Vega-Lite visualizations of Bigfoot Field Researchers Organization (BFRO) sighting reports across the United States, 1869-2018.
+image: assets/pngs/bfro.png
 custom_js:
   - vega.min
   - vega-lite.min
