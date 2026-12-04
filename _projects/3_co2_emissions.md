@@ -1,5 +1,6 @@
 ---
 name: The Carbon Price of Prosperity
+author: Sabrina Li
 tools: [Python, Altair, Vega-Lite]
 description: An interactive look at who emits the world's carbon — how wealth and CO2 per person are linked across 164 countries, how global emissions grew about 19-fold since 1900, and which countries dominate the total today.
 image: assets/pngs/co2_emissions.png
@@ -12,9 +13,11 @@ custom_js:
 
 # The Carbon Price of Prosperity
 
-Every year, the world releases tens of billions of tonnes of carbon dioxide into the atmosphere, and the bill is not shared equally. Some countries emit a little per person, others emit a lot — and the pattern is not random. This article asks a simple question: does being richer mean emitting more carbon? The answer comes from the Our World in Data dataset on CO2 and Greenhouse Gas Emissions, built from the Global Carbon Project's Global Carbon Budget 2026 and shared under a CC BY 4.0 license. It covers 259 countries and regions from 1750 to 2025 — 56,269 rows in total — and lets us compare countries on the same footing: how much each economy produces per person, and how much carbon each person in that country is responsible for. I am the sole author of this project, and I built all three visualizations below from this one dataset using Python and Altair.
+**By Sabrina Li**
 
-## Plot 1: Wealth and Emissions per Person, 2022
+Every year, the world releases tens of billions of tonnes of carbon dioxide into the atmosphere, and the bill is not shared equally. Some countries emit a little per person, others emit a lot — and the pattern is not random. This article asks a simple question: does being richer mean emitting more carbon? The answer comes from the Our World in Data dataset on CO2 and Greenhouse Gas Emissions, built from the Global Carbon Project's Global Carbon Budget 2026 and shared under a CC BY 4.0 license. It covers 259 countries and regions from 1750 to 2025 — 56,269 rows in total — and lets us compare countries on the same footing: how much each economy produces per person, and how much carbon each person in that country is responsible for. I, Sabrina Li, am the sole author of this project, and I built all three visualizations below from this one dataset using Python and Altair.
+
+## Plot 1: Wealth and Emissions per Person by Year
 
 <vegachart schema-url="{{ site.baseurl }}/assets/json/co2_chart1.json" style="width: 100%"></vegachart>
 
