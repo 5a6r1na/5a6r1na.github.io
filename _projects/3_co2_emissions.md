@@ -1,0 +1,49 @@
+---
+name: The Carbon Price of Prosperity
+tools: [Python, Altair, Vega-Lite]
+description: An interactive look at who emits the world's carbon — how wealth and CO2 per person are linked across 164 countries, how global emissions grew about 19-fold since 1900, and which countries dominate the total today.
+image: assets/pngs/co2_emissions.png
+custom_js:
+  - vega.min
+  - vega-lite.min
+  - vega-embed.min
+  - justcharts
+---
+
+# The Carbon Price of Prosperity
+
+Every year, the world releases tens of billions of tonnes of carbon dioxide into the atmosphere, and the bill is not shared equally. Some countries emit a little per person, others emit a lot — and the pattern is not random. This article asks a simple question: does being richer mean emitting more carbon? The answer comes from the Our World in Data dataset on CO2 and Greenhouse Gas Emissions, built from the Global Carbon Project's Global Carbon Budget 2026 and shared under a CC BY 4.0 license. It covers 259 countries and regions from 1750 to 2025 — 56,269 rows in total — and lets us compare countries on the same footing: how much each economy produces per person, and how much carbon each person in that country is responsible for. I am the sole author of this project, and I built all three visualizations below from this one dataset using Python and Altair.
+
+## Plot 1: Wealth and Emissions per Person, 2022
+
+<vegachart schema-url="{{ site.baseurl }}/assets/json/co2_chart1.json" style="width: 100%"></vegachart>
+
+This scatter plot shows 164 countries in 2022, one dot per country. The horizontal axis is GDP per person — the average income a country's economy produces for each resident — and the vertical axis is CO2 emissions per person in tonnes. Countries are colored by continent. Because incomes range from a few hundred dollars per person to more than $100,000, the horizontal axis uses a logarithmic scale: each step to the right multiplies income by ten, which keeps the poorest and richest countries on the same readable chart. The dots climb from the bottom-left to the top-right, and the numbers back up what your eye sees: the correlation between income per person and emissions per person is 0.76, a strong link. The typical (median) country produces $12,606 per person and emits 2.85 tonnes of CO2 per person — but the spread is enormous. Qatar sits at the extreme: $131,991 per person and 35.77 tonnes of CO2 per person, the highest in the world. The United States is at $57,075 per person and 14.83 tonnes, China at $18,921 and 8.21 tonnes, and India at $7,350 and 1.98 tonnes. In other words, the average American's carbon footprint is about seven times the average Indian's, and the average Qatari's is about eighteen times. On the analysis side, I derived GDP per capita by dividing each country's total GDP by its population (the dataset records total GDP, not per-person GDP), grouped countries by continent using their ISO codes, and kept only the countries that have both GDP and emissions data for 2022. The lesson is not that wealth alone decides emissions — countries at similar incomes still differ — but that, around the world, prosperity and carbon have so far gone together.
+
+## Plot 2: The World Total, 1900–2022
+
+<vegachart schema-url="{{ site.baseurl }}/assets/json/co2_chart2.json" style="width: 100%"></vegachart>
+
+The first plot is a snapshot of one year; this line chart is the long view. It shows the world's total CO2 emissions every year from 1900 to 2022, using the dataset's "World" aggregate row. In 1900 the world emitted 1,967 million tonnes of CO2. By 1950 that had roughly tripled to 5,924 million tonnes, and by 2022 it reached 37,471 million tonnes — about 19 times the 1900 level. The rise is not smooth: it steepens after the Second World War, pauses briefly around the oil shocks of the 1970s and the 2008 financial crisis, and dips slightly in 2020, the first year of the COVID-19 pandemic, before climbing again. What the line really shows is the scale of the modern carbon economy: in a single recent year, humanity emits more CO2 than it did in the entire first half of the twentieth century several times over. On the analysis side, I took the World aggregate row from the same dataset and plotted its total-emissions column for each year from 1900 onward, so this chart and the first one describe the same underlying data from two angles — who emits, and how much there is in total.
+
+## Plot 3: The Ten Biggest Emitters in 2022
+
+<vegachart schema-url="{{ site.baseurl }}/assets/json/co2_chart3.json" style="width: 100%"></vegachart>
+
+The final chart ranks the ten countries that emitted the most CO2 in total in 2022. China leads by a wide margin at 11,695 million tonnes — 31.2% of everything the world emitted that year — followed by the United States at 5,066 million tonnes (13.5%) and India at 2,821 million tonnes (7.5%). Together, just those three countries produce more than half of the world's CO2, and the top ten together account for 68.6%. Russia (1,676), Japan (1,028), Iran (782), Indonesia (752), Germany (670), Saudi Arabia (610), and South Korea (607) fill out the rest of the list. Read together with the first plot, this chart makes an important distinction: total emissions and per-person emissions tell different stories. China is the biggest total emitter, but the average Chinese person emits 8.21 tonnes — far less than the average American's 14.83 tonnes. India is third in total, yet its per-person figure of 1.98 tonnes is the lowest of any large emitter, because its total is spread across a very large population. Any fair conversation about who should cut emissions has to hold both numbers in mind at once: the totals, which decide how fast the atmosphere fills up, and the per-person figures, which decide how the burden is shared.
+
+## Interactivity
+
+All three plots are interactive. In the first plot, a year slider lets you move from 1990 to 2022 and watch the cloud of countries shift over time — for example, China's dot climbs steeply as its economy grows — and hovering over any dot shows that country's exact income, emissions per person, and total emissions. Clicking a continent in the legend highlights just those countries, so you can compare, say, Europe with Africa at a glance. In the second plot, dragging across the line brushes a range of years to zoom into one period, such as the post-war acceleration or the 2020 dip, and hovering shows the exact total for any year. In the third plot, hovering over a bar shows the country's total, its share of world emissions, and its per-person figure. Together, these interactions let you move from the global picture to the specific countries and years you are curious about.
+
+## Search The Data & Methods
+
+Below are links to the data and to the Python notebook used to generate these visualizations:
+
+<div class="left">
+{% include elements/button.html link="https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv" text="The Data" %}
+</div>
+
+<div class="right">
+{% include elements/button.html link="https://github.com/5a6r1na/5a6r1na.github.io/blob/main/projects/co2_emissions/Workbook.ipynb" text="The Analysis" %}
+</div>
