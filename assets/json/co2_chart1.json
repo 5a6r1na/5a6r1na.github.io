@@ -48728,7 +48728,7 @@
           {
             "field": "gdp_per_capita",
             "format": ",.0f",
-            "title": "GDP per capita (US$)",
+            "title": "GDP per capita (international-$, 2011 prices)",
             "type": "quantitative"
           },
           {
@@ -48749,7 +48749,7 @@
           "scale": {
             "type": "log"
           },
-          "title": "GDP per capita (US$, log scale)",
+          "title": "GDP per capita (international-$, 2011 prices, log scale)",
           "type": "quantitative"
         },
         "y": {
